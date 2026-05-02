@@ -1,0 +1,73 @@
+{% extends 'myadmin/common/layout.html' %}
+{% load static %}
+
+
+{% block content %}
+<div class="container-xxl flex-grow-1 container-p-y">
+    <div class="row">
+      <div class="row mb-5">
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card text-center mb-3">
+            <div class="card-body">
+              <h5 class="card-title">All Users</h5>
+              <p class="card-text"></p>
+              <a href="/myadmin/users/" class="btn btn-primary">View Users</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-4">
+          <div class="card text-center mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Movies</h5>
+              <p class="card-text"></p>
+              <a href="/myadmin/all_movies/" class="btn btn-primary">View All Movies</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card text-center mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Songs</h5>
+              <p class="card-text"></p>
+              <a href="/myadmin/all_songs/" class="btn btn-primary">View All Songs</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card text-center mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Ratings by popular sites</h5>
+              <p class="card-text"></p>
+              <a href="/myadmin/all_rating/" class="btn btn-primary">View Ratings</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card text-center mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Feedbacks</h5>
+              <p class="card-text"></p>
+              <a href="/myadmin/feedbacks/" class="btn btn-primary">View Feedbacks</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card text-center mb-3">
+            <div class="card-body">
+              <h5 class="card-title">Inquiries</h5>
+              <p class="card-text"></p>
+              <a href="/myadmin/inquiries/" class="btn btn-primary">View Inquiries</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends 'user/common/layout2.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<section id="main-carousel2" class="main-carousel2 clearfix" >
+
+	<div class="item" style="background-image: url(/static/user/images/camera.jpg);">
+		<div class="overlay-black">
+			<div class="container">
+				<div class="row">
+
+					<!-- slider-content - start -->
+					<div class="col-lg-8">
+						<div class="slider-content">
+							<div class="countdown-timer mb-30">
+								<ul class="countdown-list" data-countdown="2023/02/25"></ul>
+							</div>
+							<span class="date">25 FEB 2023</span>
+							<h1 class="title-text">
+								PATHAAN
+							</h1>
+							<span class="date">STARRING</span>
+							<strong class="bold-text">SHAHRUKH KHAN</strong>
+							
+						</div>
+					</div>
+					<!-- slider-content - end -->
+
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="item" style="background-image: url(/static/user/images/camera3.jpg);">
+		<div class="overlay-black">
+			<div class="container">
+				<div class="row">
+
+					<div class="col-lg-8">
+						<div class="slider-content">
+							<div class="countdown-timer mb-30">
+								<ul class="countdown-list" data-countdown="2023/02/25"></ul>
+							</div>
+							<span class="date">25 JAN 2023</span>
+							<h1 class="title-text">
+								PATHAAN
+							</h1>
+							<span class="date">STARRING</span>
+							<strong class="bold-text">SHAHRUKH KHAN</strong>
+							
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="item" style="background-image: url(/static/user/images/camera2.jpg);">
+		<div class="overlay-black">
+			<div class="container">
+				<div class="row">
+
+					<div class="col-lg-8">
+						<div class="slider-content">
+							<div class="countdown-timer mb-30">
+								<ul class="countdown-list" data-countdown="2023/02/25"></ul>
+							</div>
+							<span class="date">25 JAN 2023</span>
+							<h1 class="title-text">
+								PATHAAN
+							</h1>
+							<span class="date">STARRING</span>
+							<strong class="bold-text">SHAHRUKH KHAN</strong>
+							
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+	</div> 
+
+</section>
+
+<section id="event-search-section" class="event-search-section clearfix " style="background-image: url(/static/user/assets/images/special-offer-bg.png);">
+			<div class="container">
+				<div class="row">
+
+					<!-- section-title - start -->
+					<div class="col-lg-4 col-md-12 col-sm-12">
+						<div class="section-title">
+							<small class="sub-title">Find best Movie Now </small>
+							<h2 class="big-title">Search <strong>Movie</strong></h2>
+						</div>
+					</div>
+					<!-- section-title - end -->
+
+					<!-- search-form - start -->
+					<div class="col-lg-8 col-md-12 col-sm-12 align-content-center" >
+						<div class="search-form form-wrapper">
+							<form action="/user/all_movies/" method="post">
+							{% csrf_token %}
+								<ul>
+									
+									<li>
+										<span class="title">Select MOvie INdustry</span>
+										<select id="event-category-select" name="industry">
+											<option disabled selected>MOVIE INDUSTRY</option>
+											<option value="bollywood">Bollywood</option>
+											<option value="hollywood">Hollywood</option>
+											<option value="dhollywood">Dhollywood</option>
+											<option value="tollywood">Tollywood</option>	
+										</select>
+									</li>
+									<li>
+										<button type="submit" class="submit-btn">search movie now</button>
+									</li>
+								</ul>
+								
+							</form>
+						</div>
+					</div>
+					<!-- search-form - end -->
+					
+				</div>
+			</div>
+		</section>
+{% endblock %}

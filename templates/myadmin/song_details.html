@@ -1,0 +1,67 @@
+{% extends 'myadmin/common/layout.html' %}
+{% load static %}
+
+
+{% block content %}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+
+              <!-- Basic Bootstrap Table -->
+              <div class="card  col-12">
+                <h5 class="card-header text-center">Song Details</h5>
+                <div class="table-responsive text-nowrap">
+                  <table class="table">
+                    <thead>
+                    </thead>
+                    <tbody class="table-border-bottom-0 text-center">
+                      {% for row in result %}
+                        {% if row.id == id1 %}
+
+                      <tr>
+                        <th class="border-right">ID</th>
+                        <td> {{row.id}}</td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Song Title</th>
+                        <td>{{row.stitle}}</td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Movie Name</th>
+                        <td>{{row.movie.mname}}</td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Singer</th>
+                        <td>{{row.singer}}</td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Composer</th>
+                        <td>{{row.composer}}</td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Lyrics By</th>
+                        <td>{{row.lyrics}}</td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Song</th>
+                        <td>
+                          <audio controls loop>
+                                  <source src="/media/myadmin/{{row.song_file}}" type="audio/mpeg">
+                                </audio>
+                        </td>
+                         <!-- <td>{{row.song_file}}</td> -->
+                      </tr>
+                      <tr>
+                        <th class="border-right">Delete Song</th>
+                        <td><a href="/myadmin/remove_song/{{row.id}}">Delete</a></td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Edit Song Details</th>
+                        <td><a href="/myadmin/edit_song/{{row.id}}">Edit</a></td>
+                      </tr>
+                      {% endif %}
+                     {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+{% endblock %}

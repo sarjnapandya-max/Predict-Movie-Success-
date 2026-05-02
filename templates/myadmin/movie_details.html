@@ -1,0 +1,85 @@
+{% extends 'myadmin/common/layout.html' %}
+{% load static %}
+
+
+{% block content %}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+
+              <!-- Basic Bootstrap Table -->
+              <div class="card  col-12">
+                <h5 class="card-header text-center">Movie Details</h5>
+                <div class="table-responsive text-nowrap">
+                  <table class="table">
+                    <thead>
+
+                      <!-- id,username,fname,lname,email,action -->
+                      <!-- gender,phone,city -->
+                      
+
+                    </thead>
+                    <tbody class="table-border-bottom-0 text-center">
+                      {% for row in result %}
+                        {% if row.id == id1 %}
+
+                      <tr>
+                        <th class="border-right">ID</th>
+                        <td> {{row.id}}</td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Movie Name</th>
+                        <td>{{row.mname}}</td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Movie Industry</th>
+                        <td>{{row.mindustry}}</td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Genre</th>
+                        <td>{{row.mgenre}}</td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Actors</th>
+                        <td>{{row.actors}}</td>
+                      </tr>
+                       <tr>
+                        <th class="border-right">Acctresses</th>
+                        <td>{{row.actresses}}</td>
+                      </tr>
+                       <tr>
+                        <th class="border-right">Producer</th>
+                        <td>{{row.producer}}</td>
+                      </tr>
+                       <tr>
+                        <th class="border-right">Director</th>
+                        <td>{{row.director}}</td>
+                      </tr>
+                      
+                      <tr>
+                        <th class="border-right">Description</th>
+                        <td class="text-break" style="white-space:pre-wrap">{{row.description}}</td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Release Date</th>
+                        <td>{{row.release_date}}</td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Movie Poster</th>
+                        <td><img src="/media/myadmin/{{row.image}}" height="300" width="300"></td>
+                        <!-- <td>{{row.image}}</td> -->
+                      </tr>
+                      <tr>
+                        <th class="border-right">Delete Movie</th>
+                        <td><a href="/myadmin/remove_movie/{{row.id}}">Delete</a></td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Edit Movie Details</th>
+                        <td><a href="/myadmin/edit_movie/{{row.id}}">Edit</a></td>
+                      </tr>
+                      {% endif %}
+                     {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+{% endblock %}

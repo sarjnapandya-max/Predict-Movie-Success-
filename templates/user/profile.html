@@ -1,0 +1,138 @@
+{% extends 'user/common/layout.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<section id="breadcrumb-section" class="breadcrumb-section clearfix">
+	<div class="jarallax" style="background-image: url(/static/user/assets/images/breadcrumb/0.breadcrumb-bg.jpg);">
+		<div class="overlay-black">
+			<div class="container">
+				<div class="row justify-content-center">
+					<div class="col-lg-6 col-md-12 col-sm-12">
+
+						<!-- breadcrumb-title - start -->
+						<div class="breadcrumb-title text-center mb-50">
+							<span class="sub-title mt-4"></span>
+							<h2 class="big-title"><strong>Profile</strong></h2>
+						</div>
+  				</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+
+<section class="vh-100 gradient-custom">
+  <div class="container py-5 h-100">
+    <div class="row justify-content-center align-items-center h-100">
+      <div class="col-12 col-lg-9 col-xl-7">
+
+          <div class="divider d-flex align-items-center my-4">
+            <h3 class="text-center fw-bold mx-3 "><strong></strong></h3>
+          </div>
+          <form action="">
+                    {% csrf_token %}
+                <div class="card-header text-center text-dark font-weight-bold">Profile</div>
+                <div class="card-body text-center" >
+                    <!-- Profile picture image--><!-- 
+                    <img class="rounded-circle mt-5 profileimg" width="150px" src="/media/profile/{{result1.profile_image}}"> -->
+                    <img class="rounded-circle mt-5" width="200px" src="https://st3.depositphotos.com/15648834/17930/v/600/depositphotos_179308454-stock-illustration-unknown-person-silhouette-glasses-profile.jpg">
+                    <br>
+                    <span class="font-weight-bold">{{user.username}}</span>
+                    <br>
+                    <span class="text-black-50">{{user.email}}</span>
+                    <!-- Profile picture help block-->
+                    <br>
+                    <br>
+                    <button type="button" class="btn btn-dark"><a href="/user/editprofile/" style="color:white;">Edit Profile</a>
+                        </button>
+                    
+                </div>
+            </form>
+            <form method="post" action="/user/updateprofile/">
+              {% csrf_token %}
+              <div class="row">
+                <div class="col-md-6 mb-4">
+
+                  <div class="form-outline">
+                    <label class="form-check-label">First name:</label>
+                    <label class="form-control form-control-lg">{{result.first_name}}</label>
+                  </div>
+
+                </div>
+                <div class="col-md-6 mb-4">
+
+                  <div class="form-outline">
+                    <label class="form-check-label">Last name:</label>
+                    <label class="form-control form-control-lg">{{result.last_name}}</label>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-4 d-flex align-items-center">
+
+                  <div class="form-outline datepicker w-100">
+                    <label class="form-check-label">Username:</label>
+                    <label class="form-control form-control-lg">{{result.username}}</label>
+                  </div>
+
+                </div>
+                <div class="col-md-6 mb-4 d-flex align-items-center">
+
+                  <div class="form-outline datepicker w-100">
+                    <label class="form-check-label">Gender:</label>
+                    <label class="form-control form-control-lg">{{result2.gender}}</label>
+                  </div>
+
+                </div>
+              </div>
+
+				<div class="row">
+                <div class="col-md-6 mb-4 pb-2">
+
+                  <div class="form-outline">
+                    <label class="form-check-label">Email:</label>
+                    <label class="form-control form-control-lg">{{result.email}}</label>
+                  </div>
+
+                </div>
+                <div class="col-md-6 mb-4 pb-2">
+
+                  <div class="form-outline">
+                    <label class="form-check-label">phone no:</label>
+                    <label class="form-control form-control-lg">{{result2.phone}}</label>
+                  </div>
+
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-12">
+                  <div class="col-md-6 mb-4 pb-2">
+
+                  <div class="form-outline">
+                    <label class="form-check-label">city:</label>
+                    <label class="form-control form-control-lg">{{result2.city}}</label>
+                  </div>
+
+
+                </div>
+
+                </div>
+              </div>
+			
+          	<div class="mb-3 pb-3"></div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

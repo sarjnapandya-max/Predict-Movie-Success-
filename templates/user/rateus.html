@@ -1,0 +1,87 @@
+{% extends 'user/common/layout.html' %}
+{% load static %}
+
+{% block content %}
+
+		<!-- breadcrumb-section - start
+		================================================== -->
+		<section id="breadcrumb-section" class="breadcrumb-section clearfix">
+			<div class="jarallax" style="background-image: url(/static/user/assets/images/breadcrumb/0.breadcrumb-bg.jpg);">
+				<div class="overlay-black">
+					<div class="container">
+						<div class="row justify-content-center">
+							<div class="col-lg-6 col-md-12 col-sm-12">
+
+								<!-- breadcrumb-title - start -->
+								<div class="breadcrumb-title text-center mb-50 mt-5">
+									<span class="sub-title">Rate us to</span>
+									<h2 class="big-title">help us <strong>improve</strong></h2>
+								</div>
+								<!-- breadcrumb-title - end -->
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- breadcrumb-section - end
+		================================================== -->
+
+
+
+
+
+		<!-- contact-section - start
+		================================================== -->
+
+		<section id="contact-section" class="contact-section sec-ptb-100 clearfix">
+			<div class="container">
+
+				<!-- section-title - start -->
+				<div class="section-title mb-50 ">
+					<small class="sub-title">rate us</small>
+					<h2 class="big-title">to make our website <strong>better</strong></h2>
+				</div>
+				<!-- section-title - end -->
+
+				<!-- contact-form - start -->
+				<div class="contact-form form-wrapper text-center">
+					<form action="/user/store_rating/" method="post">
+						{% csrf_token %}
+						<div class="row">
+
+							<div class="col-lg-6 col-md-6 col-sm-12">
+								<div class="form-item border">
+									<select id="rating" name="rating">
+										<option value="">---Rate Us Out of 5---</option>
+                   						<option value="1">1</option>
+                   						<option value="2">2</option>
+                   						<option value="3">3</option>
+                   						<option value="4">4</option>
+                   						<option value="5">5</option>
+									</select>
+								</div>
+							</div>
+			        
+						</div>
+						<div class="row">
+							<div class="col-lg-6 col-md-6 col-sm-6">
+								<textarea placeholder="Comment" class="border" id="message" name="message" required></textarea>
+								<button type="submit" class="custom-btn">send review</button>
+							</div>
+
+						</div>
+					</form>
+				</div>
+				 
+				<!-- contact-form - end -->
+
+			</div>
+		</section>
+
+		<!-- contact-section - end
+		================================================== -->
+
+
+{% endblock %}

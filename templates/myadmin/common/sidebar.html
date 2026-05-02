@@ -1,0 +1,126 @@
+{% load static %}
+
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <div class="app-brand demo">
+          <a href="/myadmin/dashboard/" class="">
+                <img src="{% static 'myadmin//assets/img/favicon/logo2.png' %}" width="210px" height="50px">
+          </a>
+
+          <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
+            <i class="bx bx-chevron-left bx-sm align-middle"></i>
+          </a>
+        </div>
+
+        <div class="menu-inner-shadow"></div>
+
+        <ul class="menu-inner py-1">
+          <!-- Dashboard -->
+          <li class="menu-item {% if request.path == '/myadmin/dashboard/' %}active{% endif %}">
+            <a href="/myadmin/dashboard/" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-home-circle"></i>
+              <div data-i18n="Analytics">Dashboard</div>
+            </a>
+          </li>
+          <li class="menu-item {% if request.path == '/myadmin/users/' %}active{% endif %} {% if request.resolver_match.url_name == 'users_details' %}active{% endif %}">
+            <a href="/myadmin/users/" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-user-circle"></i>
+
+              <div data-i18n="Analytics">Users</div>
+            </a>
+          </li>
+
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text"></span>
+            </li>
+
+
+          <li class="menu-item {% if request.resolver_match.url_name == 'add_movie' %}active{% endif %} {% if request.resolver_match.url_name == 'all_movies' %}active{% endif %} {% if request.resolver_match.url_name == 'edit_movie' %}active{% endif %} {% if request.resolver_match.url_name == 'movie_details' %}active{% endif %}">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+              <i class="menu-icon tf-icons bx bx-movie"></i>
+              <div data-i18n="Movie">Movies</div>
+            </a>
+            <ul class="menu-sub">
+              <li class="menu-item">
+                <a href="/myadmin/add_movie/" class="menu-link" >
+                  <div data-i18n="Basic">Add New Movie</div>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a href="/myadmin/all_movies/" class="menu-link" >
+                  <div data-i18n="Basic">All Movies</div>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+
+
+          <li class="menu-item {% if request.resolver_match.url_name == 'add_song' %}active{% endif %} {% if request.resolver_match.url_name == 'all_songs' %}active{% endif %} {% if request.resolver_match.url_name == 'edit_song' %}active{% endif %} {% if request.resolver_match.url_name == 'song_details' %}active{% endif %} ">
+
+            
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+              <i class="menu-icon tf-icons bx bx-music"></i>
+              <div data-i18n="Movie">Songs</div>
+            </a>
+            <ul class="menu-sub">
+              <li class="menu-item">
+                <a href="/myadmin/add_song/" class="menu-link" >
+                  <div data-i18n="Add New Song">Add New Song</div>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a href="/myadmin/all_songs/" class="menu-link" >
+                  <div data-i18n="Basic">All Songs</div>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+
+           <li class="menu-item {% if request.resolver_match.url_name == 'add_rating' %}active{% endif %} {% if request.resolver_match.url_name == 'all_rating' %}active{% endif %}">
+            <a href="javascript:void(0);" class="menu-link menu-toggle">
+              <i class="menu-icon tf-icons bx bx-star"></i>
+              <div data-i18n="Movie">Ratings by Popular Sites</div>
+            </a>
+            <ul class="menu-sub">
+              <li class="menu-item">
+                <a href="/myadmin/add_rating/" class="menu-link" >
+                  <div data-i18n="Basic">Add New Rating</div>
+                </a>
+              </li>
+              <li class="menu-item">
+                <a href="/myadmin/all_rating/" class="menu-link" >
+                  <div data-i18n="Basic">View All Ratings</div>
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text"></span>
+          </li>
+
+          <li class="menu-item {% if request.path == '/myadmin/feedbacks/' %}active{% endif %}">
+            <a href="/myadmin/feedbacks/" class="menu-link ">
+              <i class="menu-icon tf-icons bx bx-comment-edit"></i>
+              <div data-i18n="Analytics">Feedbacks</div>
+            </a>
+          </li><li class="menu-item {% if request.path == '/myadmin/inquiries/' %}active{% endif %}">
+            <a href="/myadmin/inquiries/" class="menu-link ">
+              <i class="menu-icon tf-icons bx bx-question-mark"></i>
+              <div data-i18n="Analytics">Inquiries</div>
+            </a>
+          </li>
+
+          <li class="menu-header small text-uppercase">
+            <span class="menu-header-text"></span>
+          </li>
+           <li class="menu-item {% if request.path == '/member/users/' %}active{% endif %} {% if request.resolver_match.url_name == 'users_details' %}active{% endif %}">
+            <a href="/myadmin/logout/" class="menu-link">
+              <i class="menu-icon tf-icons bx bx-power-off"></i>
+              <div data-i18n="Analytics">Logout</div>
+            </a>
+          </li>
+
+        </ul>
+      </aside>

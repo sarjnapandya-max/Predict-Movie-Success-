@@ -1,0 +1,67 @@
+{% extends 'myadmin/common/layout.html' %}
+{% load static %}
+
+
+{% block content %}
+<form method="post" action="/myadmin/rating_store/" enctype="multipart/form-data">
+  {% csrf_token %}
+<div class="content-wrapper">
+  <!-- Content -->
+
+  <div class="container-xxl flex-grow-1 container-p-y">
+
+    <div class="row">
+      <div class="col-12">
+        <!-- HTML5 Inputs -->
+        <div class="card mb-4">
+          <h5 class="card-header">Add New Rating </h5>
+          <div class="card-body">
+
+
+            <div class="mb-3 row">
+              <label for="" class="col-md-2 col-form-label form-inline">Movie Name</label>
+              <div class="col-5">
+                <select id="movie_name" name="movie_name" class="form-select">
+                  <option class="">---Select Movie---</option>
+                  {% for movies in result %}
+                  <option value="{{movies.id}}">{{movies.mname}}</option>
+                  {% endfor %}
+                  
+                  <!-- fk of movie name -->
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3 row">
+              <label for="" class="col-md-2 col-form-label form-inline">Site</label>
+              <div class="col-5"> 
+                <input class="form-control" type="text" id="site" name="site" />
+              </div>
+            </div>
+
+            <div class="mb-3 row">
+              <label for="" class="col-md-2 col-form-label form-inline">Rating</label>
+              <div class="col-5"> 
+                <input class="form-control" type="text" id="rating" name="rating" />
+              </div>
+            </div>
+
+            <div class="mb-3 row">
+              <label for="" class="col-md-2 col-form-label form-inline">No. of Votes</label>
+              <div class="col-5"> 
+                <input class="form-control" type="text" id="votes" name="votes" />
+              </div>
+            </div>
+
+            <div class="col-sm-10">
+              <input type="submit" class="btn btn-primary"/>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</form>
+{% endblock %}

@@ -1,0 +1,183 @@
+{% extends 'myadmin/common/layout.html' %}
+{% load static %}
+
+
+{% block content %}
+<form method="post" action="/myadmin/store_movie/" enctype="multipart/form-data">
+  {% csrf_token %}
+<div class="content-wrapper">
+  <!-- Content -->
+
+  <div class="container-xxl flex-grow-1 container-p-y">
+
+    <div class="row">
+      <div class="col-12">
+        <!-- HTML5 Inputs -->
+        <div class="card mb-4">
+          <h5 class="card-header">Add New Movie </h5>
+          <div class="card-body">
+
+
+            <div class="mb-3 row">
+              <label for="" class="col-md-2 col-form-label form-inline">Movie Name</label>
+              <div class="col-5"> 
+                <input class="form-control" type="text" id="mname" name="mname" />
+              </div>
+            </div>
+
+            <div class="mb-3 row">
+              <div class="col-2">
+                <label for="defaultSelect" class="form-label">Movie Industry</label>
+              </div>
+              <div class="col-5">
+                <select id="mindustry" name="mindustry" class="form-select">
+                  <option>---Select Movie Industry---</option>
+                  <option value="bollywood">Bollywood</option>
+                  <option value="hollywood">Hollywood</option>
+                  <option value="dhollywood">Dhollywood</option>
+                  <option value="tollywood">Tollywood</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- for selection id or value or name anytwo one-ch1 and one-ch -->
+             <!-- <input type="checkbox" name="model_size_ids[]" value="1">XS</input> -->
+             <!-- size_ids = request.data['model_size_ids[]'] -->
+
+            <div class=" mb-3 row">
+              <div class="col-2">
+               <label for="defaultSelect" class="form-label">Movie Genre</label>
+              </div>
+              <div class="col-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="action" name="ch[]" >
+                  <label> Action </label>
+                </div>
+              </div>
+              <div class="col-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="comdey" name="ch[]" >
+                  <label> Comedy </label>
+                </div>
+              </div>
+              <div class="col-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="drama" name="ch[]" >
+                  <label> Drama </label>
+                </div>
+              </div>
+              <div class="col-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="mystery" name="ch[]" >
+                  <label> Mystery </label>
+                </div>
+              </div>
+              <div class="col-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="thriller" name="ch[]" >
+                  <label> Thriller </label>
+                </div>
+              </div>
+            </div>
+
+            <div class=" mb-4 row">
+              <div class="col-2">
+               <label for="defaultSelect" class="form-label"></label>
+              </div>
+              <div class="col-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="horror" name="ch[]" >
+                  <label> Horror </label>
+                </div>
+              </div>
+              <div class="col-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="romance" name="ch[]" >
+                  <label> Romance </label>
+                </div>
+              </div>
+              <div class="col-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="crime" name="ch[]" >
+                  <label> Crime </label>
+                </div>
+              </div>
+              <div class="col-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="scifi" name="ch[]" >
+                  <label> Scifi </label>
+                </div>
+              </div>
+              <div class="col-2">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" value="adventure" name="ch[]" >
+                  <label> Adventure </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3 row">
+              <label for="" class="col-md-2 col-form-label form-inline">Actors</label>
+              <div class="col-5"> 
+                <input class="form-control" type="text" id="actors" name="actors" />
+              </div>
+            </div>
+
+            <div class="mb-3 row">
+              <label for="" class="col-md-2 col-form-label form-inline">Actresses</label>
+              <div class="col-5"> 
+                <input class="form-control" type="text" id="actresses" name="actresses" />
+              </div>
+            </div>
+
+            <div class="mb-3 row">
+              <label for="" class="col-md-2 col-form-label form-inline">Producer</label>
+              <div class="col-5"> 
+                <input class="form-control" type="text" id="producer" name="producer" />
+              </div>
+            </div>
+
+            <div class="mb-3 row">
+              <label for="" class="col-md-2 col-form-label form-inline">Director</label>
+              <div class="col-5"> 
+                <input class="form-control" type="text" id="director" name="director" />
+              </div>
+            </div>
+
+            <div class="mb-3 row">
+              <div class="col-2">
+                <label for="formFile" class="form-label">Image</label>
+              </div>
+              <div class="col-5">
+                <input class="form-control" type="file" id="image" name="image" />
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-2">
+                <label for="" class="form-label">Description</label>
+              </div>
+              <div class="col-5">
+                <textarea class="form-control" id="description" name="description"></textarea>
+              </div>
+            </div>
+
+            <div class="mb-3 row">
+              <label class="col-md-2 col-form-label">Release Date</label>
+              <div class="col-5">
+                <input class="form-control" type="date" id="release_date" name="release_date">
+              </div>
+            </div>
+
+            <div class="col-sm-10">
+              <input type="submit" class="btn btn-primary"/>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</form>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'user/common/layout2.html' %}
+{% load static %}
+
+{% block content %}
+
+
+  <div id="container" class="" style="width: 80%; margin-top: 130px; margin-left: 130px;">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.3/dist/Chart.min.js"></script>
+  <script>
+
+    var config = {
+      type: 'pie',
+      data: {
+        datasets: [{
+          data: {{ data|safe }},
+          backgroundColor: [
+            '#FF0000', '#0000FF', '#FFF00', '#FFA500', '#D3D3D3'
+          ],
+          label: 'Population'
+        }],
+        labels: {{ labels|safe }}
+      },
+      options: {
+        responsive: true
+      }
+    };
+
+    window.onload = function() {
+      var ctx = document.getElementById('pie-chart').getContext('2d');
+      window.myPie = new Chart(ctx, config);
+    };
+
+  </script>
+
+    <canvas id="pie-chart" class=""></canvas>
+  </div>
+
+
+
+{% endblock %}

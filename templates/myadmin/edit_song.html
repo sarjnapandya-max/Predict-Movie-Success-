@@ -1,0 +1,82 @@
+{% extends 'myadmin/common/layout.html' %}
+{% load static %}
+
+
+{% block content %}
+<form method="post" action="/myadmin/update_song/{{result.id}}" enctype="multipart/form-data">
+  {% csrf_token %}
+<div class="content-wrapper">
+  <!-- Content -->
+
+  <div class="container-xxl flex-grow-1 container-p-y">
+
+    <div class="row">
+      <div class="col-12">
+        <!-- HTML5 Inputs -->
+        <div class="card mb-4">
+          <h5 class="card-header">Edit Song Details </h5>
+          <div class="card-body">
+
+
+            <div class="mb-3 row">
+              <label for="" class="col-md-2 col-form-label form-inline">Movie Name</label>
+              <div class="col-5">
+                <select id="movie_name" name="movie_name" class="form-select">
+                  <option class="">---Select Movie---</option>
+                  {% for movies in result2 %}
+                  <option value="{{movies.id}}" {% if result.movie_id == movies.id  %} selected {% endif %}>{{movies.mname}}</option>
+                  {% endfor %}
+                  
+                  <!-- fk of movie name -->
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3 row">
+              <label for="" class="col-md-2 col-form-label form-inline">Song Title</label>
+              <div class="col-5"> 
+                <input class="form-control" type="text" id="stitle" name="stitle" value="{{result.stitle}}" />
+              </div>
+            </div>
+
+            <div class="mb-3 row">
+              <label for="" class="col-md-2 col-form-label form-inline">Singer</label>
+              <div class="col-5"> 
+                <input class="form-control" type="text" id="singer" name="singer" value="{{result.singer}}" />
+              </div>
+            </div>
+
+            <div class="mb-3 row">
+              <label for="" class="col-md-2 col-form-label form-inline">Composer</label>
+              <div class="col-5"> 
+                <input class="form-control" type="text" id="composer" name="composer" value="{{result.composer}}"/>
+              </div>
+            </div>
+
+            <div class="mb-3 row">
+              <label for="" class="col-md-2 col-form-label form-inline">Lyrics By</label>
+              <div class="col-5"> 
+                <input class="form-control" type="text" id="lyrics" name="lyrics" value="{{result.lyrics}}"/>
+              </div>
+            </div>
+            <div class="mb-3 row">
+              <div class="col-2">
+                <label for="formFile" class="form-label">Song File</label>
+              </div>
+              <div class="col-5">
+                <input class="form-control" type="file" id="song_file" name="song_file" />
+              </div>
+            </div>
+
+            <div class="col-sm-10">
+              <input type="submit" class="btn btn-primary"/>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</form>
+{% endblock %}

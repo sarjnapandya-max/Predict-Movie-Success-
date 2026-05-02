@@ -1,0 +1,55 @@
+{% extends 'myadmin/common/layout.html' %}
+{% load static %}
+
+
+{% block content %}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+
+              <!-- Basic Bootstrap Table -->
+              <div class="card  col-12">
+                <h5 class="card-header text-center">Inquiry Details</h5>
+                <div class="table-responsive text-nowrap">
+                  <table class="table">
+                    <thead>
+                    </thead>
+                    <tbody class="table-border-bottom-0 text-center">
+                      {% for row in result %}
+                        {% if row.id == id1 %}
+
+                      <tr>
+                        <th class="border-right">ID</th>
+                        <td> {{row.id}}</td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Name</th>
+                        <td>{{row.name}}</td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Email Address</th>
+                        <td>{{row.email}}</td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Phone Number</th>
+                        <td>{{row.phone}}</td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Subject</th>
+                        <td>{{row.subject}}</td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Message</th>
+                        <td class="text-break" style="white-space:pre-wrap">{{row.message}}</td>
+                      </tr>
+                      <tr>
+                        <th class="border-right">Delete Song</th>
+                        <td><a href="/myadmin/remove_inquiry/{{row.id}}">Delete</a></td>
+                      </tr>
+                      
+                      {% endif %}
+                     {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+{% endblock %}

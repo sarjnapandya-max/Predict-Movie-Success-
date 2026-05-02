@@ -1,0 +1,110 @@
+{% extends 'user/common/layout2.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<section id="event-section" class="event-section bg-gray-light sec-ptb-100 clearfix">
+			<div class="container">
+				<div class="row justify-content-center">
+
+					<!-- - start -->
+					<div class="col-lg-9 col-md-12 col-sm-12">
+
+						<!-- <div class="search-result-form">
+							<form action="#!">
+								<ul class="mt-5">
+
+									<li>
+										<span class="result-text">5 Search results from 20 events</span>
+									</li>
+									<li>
+										<label for="year-select">Industry:</label>
+										<select id="year-select">
+											<option selected="">Bollywood</option>
+											<option value="1">Hollywood</option>
+											<option value="2">Dhollywood</option>
+											<option value="3">Tollywood</option>
+										</select>
+									</li>
+								</ul>
+							</form>
+
+						</div> -->
+
+						<div class="tab-content mt-5">
+							<div id="list-style" class="tab-pane fade in active show">
+
+								<!-- event-item - start -->
+								<div class="event-list-item clearfix">
+
+									<!-- event-image - start -->
+									<div class="event-image">
+										<div class="post-date">
+											<span class="date">26</span>
+											<small class="month">june</small>
+										</div>
+										<!-- <img src="assets/images/event/event-1.jpg" alt="Image_not_found"> -->
+										<img src="{% static 'user/assets/images/d2.jpg' %}" alt="Image_not_found" 	>
+									</div>
+									<!-- event-image - end -->
+
+									<!-- event-content - start -->
+									<div class="event-content">
+										<div class="event-title mb-15">
+											<h3 class="title">
+												 <strong>Drishyam 2</strong>
+											</h3>
+											<p class="discription-text">
+											<span class="ticket-price yellow-color">23-JAN-23</span>
+											</p>
+
+											
+										</div>
+										<p class="discription-text">
+											Actors -  <span class="ticket-price yellow-color">Ajay Devgn, Akshaye Khanna</span><br>
+											Actresses -  <span class="ticket-price yellow-color">Ajay Devgn, Akshaye Khanna</span>
+
+										</p>
+										
+										<div class="event-info-list ul-li clearfix">
+											<ul>
+												<li>
+													<span class="icon">
+														<i class="fas fa-camera"></i>
+													</span>
+													<div class="info-content">
+														<small>Producer</small>
+														<h3>jenny juis</h3>
+													</div>
+												</li>
+												<li>
+													<span class="icon">
+														<i class="fas fa-camera-retro"></i>
+
+													</span>
+													<div class="info-content">
+														<small>Director</small>
+														<h3>jenny juis</h3>
+														
+													</div>
+												</li>
+												<li>
+													<a href="/user/movie_details/" class="tickets-details-btn">
+														view more details
+													</a>
+												</li>
+											</ul>
+										</div>
+									</div>
+									<!-- event-content - end -->
+
+								</div>
+								<!-- event-item - end -->								
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+{% endblock %}
